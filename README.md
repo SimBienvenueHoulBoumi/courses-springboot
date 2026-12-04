@@ -16,12 +16,12 @@ Concrètement, tu dois pouvoir, sans regarder le code :
 
 | Projet | Ce qu'il enseigne | Statut |
 |--------|-------------------|--------|
-| `ntiers-taskmanagers` | Référence : Controller → Service → Repository (JPA) → base | complet, 27 tests |
-| `hexagonal-taskmanagers` | Ports et adaptateurs, domaine sans Spring | **squelette** : `TaskService` à implémenter |
-| `clean-taskmanagers` | Entités, cas d'usage, interfaces, frameworks | complet, 1 test |
-| `modular-taskmanagers` | Monolithe découpé en packages (domain, application, infrastructure, presentation) | complet, 1 test |
-| `tests-taskmanagers` | Les types de tests : unitaire, slice JPA, slice web, intégration | complet, 20 tests |
-| `exceptions-taskmanagers` | Exceptions métier, `@RestControllerAdvice`, ProblemDetail, validation | complet, 14 tests |
+| `java/ntiers-taskmanagers` | Référence : Controller → Service → Repository (JPA) → base | complet, 27 tests |
+| `java/hexagonal-taskmanagers` | Ports et adaptateurs, domaine sans Spring | **squelette** : `TaskService` à implémenter |
+| `java/clean-taskmanagers` | Entités, cas d'usage, interfaces, frameworks | complet, 1 test |
+| `java/modular-taskmanagers` | Monolithe découpé en packages (domain, application, infrastructure, presentation) | complet, 1 test |
+| `java/tests-taskmanagers` | Les types de tests : unitaire, slice JPA, slice web, intégration | complet, 20 tests |
+| `java/exceptions-taskmanagers` | Exceptions métier, `@RestControllerAdvice`, ProblemDetail, validation | complet, 14 tests |
 
 Chaque projet a son README qui explique sa structure, ses endpoints et comment le lancer.
 
@@ -31,7 +31,7 @@ Commence par la référence, apprends à la tester, puis à gérer les erreurs, 
 ## Planning : 4 semaines
 
 ### Semaine 1 — Les fondations (ntiers)
-- Lire `ntiers-taskmanagers` de haut en bas : application, entité, repository, service, contrôleur.
+- Lire `java/ntiers-taskmanagers` de haut en bas : application, entité, repository, service, contrôleur.
 - Lancer les tests (`./gradlew test`) et lire chacun une fois.
 - **Exercice** : recréer `ntiers` depuis une page blanche (entité, repository, service, contrôleur), sans copier. Pas de regard vers l'original avant d'avoir bloqué.
 - **Validation** : tu peux écrire de mémoire un `@GetMapping` qui renvoie 404 si l'élément n'existe pas.
@@ -50,7 +50,7 @@ Commence par la référence, apprends à la tester, puis à gérer les erreurs, 
 ### Semaine 4 — Architectures (clean, modular, hexagonal)
 - Pour chaque architecture, dessiner au brouillon le graphe des dépendances **avant** d'ouvrir le code, puis vérifier.
 - Répondre aux questions : où vit l'entité ? Qui connaît l'interface ? Qui connaît l'implémentation ?
-- **Exercice final** : terminer `hexagonal-taskmanagers` (implémenter `TaskService.createTask` et les autres cas d'usage) sans toucher aux tests existants, puis les faire passer.
+- **Exercice final** : terminer `java/hexagonal-taskmanagers` (implémenter `TaskService.createTask` et les autres cas d'usage) sans toucher aux tests existants, puis les faire passer.
 - **Validation** : tu peux expliquer en deux minutes pourquoi le domaine de `hexagonal` ne contient aucune annotation Spring.
 
 ## Méthode pour apprendre « de tête »
@@ -86,10 +86,10 @@ Si tu as moins de 12 cases cochées à la fin de la semaine 4, refais la semaine
 ## Règles de sécurité à respecter
 
 - **Aucun mot de passe dans un fichier versionné.** Utilise une variable d'environnement (`${DB_PASSWORD}`). Les fichiers d'origine de `ntiers` et des autres projets contenaient encore un mot de passe en clair : à changer si c'est un vrai mot de passe.
-- **Ne jamais renvoyer un message d'exception technique au client** (voir `exceptions-taskmanagers`).
+- **Ne jamais renvoyer un message d'exception technique au client** (voir `java/exceptions-taskmanagers`).
 
 ## Limites connues du matériel
 
-- `hexagonal-taskmanagers` est volontairement incomplet : c'est l'exercice final.
+- `java/hexagonal-taskmanagers` est volontairement incomplet : c'est l'exercice final.
 - Les dépôts sont en mémoire (sauf `ntiers`, en JPA). La persistance réelle est un exercice à part.
 - Le formatage suit le style Eclipse (4 espaces), pas google-java-format.
