@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: taskmanagers
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5432/taskmanager
+    username: dev
+    password: ${DB_PASSWORD}

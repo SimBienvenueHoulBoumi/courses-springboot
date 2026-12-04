@@ -1,0 +1,13 @@
+# Sorties de compilation et de tests
+build/
+bin/
+.gradle/
+*.class
+
+# Configuration locale de l'IDE
+.settings/
+.idea/
+*.iml
+
+# Système
+.DS_Store
