@@ -12,6 +12,10 @@ Concrètement, tu dois pouvoir, sans regarder le code :
 - écrire des tests unitaires, des slices (`@DataJpaTest`, `@WebMvcTest`) et un test d'intégration ;
 - diagnostiquer un projet qui ne compile pas ou dont les tests ne tournent pas.
 
+## Cours transverses
+
+- [Les transactions avec Spring](cours/transactions.md) : `@Transactional`, rollback, proxy, `readOnly`, chargement paresseux. À lire avant `jpa-relations` et `capstone-gestion-projets`.
+
 ## Les projets de ce dossier
 
 | Projet | Ce qu'il enseigne | Statut |
