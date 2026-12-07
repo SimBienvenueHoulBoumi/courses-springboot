@@ -3,7 +3,10 @@ package com.simdev.hexagonal.application;
 import com.simdev.hexagonal.domain.Task;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.stereotype.Service;
 
+// Sans cette annotation, Spring ne peut pas injecter TaskPorts dans le contrôleur.
+@Service
 public class TaskService implements TaskPorts {
 
     @Override
