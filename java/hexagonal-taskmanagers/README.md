@@ -58,7 +58,7 @@ Pas de base de données requise tant que l'adaptateur reste en mémoire.
 
 - `TaskDomainTest` : teste l'entité `Task` seule, sans Spring.
 - `TaskServiceTest` : teste la validation de `TaskService` (noms et descriptions vides).
-- `TaskRepositoryAdapterTest` : teste la sauvegarde, la recherche par id et par nom.
+- `TaskRepositoryAdapterTest` : teste la sauvegarde, la recherche par id et par nom, la suppression, les identifiants distincts et le fait que l'adaptateur implémente le port `TaskRepository`.
 
 ## Prochaines étapes suggérées
 

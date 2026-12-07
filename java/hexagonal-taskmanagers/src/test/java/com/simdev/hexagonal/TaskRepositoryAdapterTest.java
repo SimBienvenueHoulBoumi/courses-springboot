@@ -38,4 +38,29 @@ class TaskRepositoryAdapterTest {
         Optional<Task> notFound = adapter.findByName("Different");
         assertFalse(notFound.isPresent());
     }
+
+    @Test
+    void testDeleteById() {
+        TaskRepositoryAdapter adapter = new TaskRepositoryAdapter();
+        Task saved = adapter.save(new Task("A", "Description"));
+
+        adapter.deleteById(saved.getId());
+
+        assertFalse(adapter.findById(saved.getId()).isPresent());
+    }
+
+    @Test
+    void testTwoTasksSavedQuicklyKeepDistinctIds() {
+        TaskRepositoryAdapter adapter = new TaskRepositoryAdapter();
+        Task first = adapter.save(new Task("First", "Description"));
+        Task second = adapter.save(new Task("Second", "Description"));
+
+        assertNotEquals(first.getId(), second.getId());
+        assertEquals("First", adapter.findById(first.getId()).get().getName());
+    }
+
+    @Test
+    void adapterImplementsRepositoryPort() {
+        assertTrue(com.simdev.hexagonal.application.TaskRepository.class.isAssignableFrom(TaskRepositoryAdapter.class));
+    }
 }
