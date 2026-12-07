@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:produits;DB_CLOSE_DELAY=-1
+  jpa:
+    # create-drop : le schéma est créé au démarrage à partir des entités
+    hibernate:
+      ddl-auto: create-drop
+    # La session JPA se ferme à la fin de la transaction (voir jpa-relations)
+    open-in-view: false

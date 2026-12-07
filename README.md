@@ -29,6 +29,110 @@ Concrètement, tu dois pouvoir, sans regarder le code :
 
 Chaque projet a son README qui explique sa structure, ses endpoints et comment le lancer.
 
+## Base de données locale avec un devconteneur
+
+Les projets `jpa-basique`, `jpa-requetes`, `jdbc-template` et `mybatis` tournent sur H2 en mémoire, sans rien installer. Pour travailler sur un vrai PostgreSQL, comme en entreprise, lance la base dans un devconteneur : elle ne pollue pas ta machine, et tu la supprimes en une commande.
+
+### 1. Prérequis
+
+- Docker (Docker Desktop ou Colima), VS Code avec l'extension **Dev Containers**.
+
+### 2. Créer la base avec un devconteneur
+
+Dans le dossier du projet, crée deux fichiers.
+
+`.devcontainer/docker-compose.yml` : la base PostgreSQL, sans mot de passe écrit en clair dans le dépôt.
+
+```yaml
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/java:1-21-bookworm
+    volumes:
+      - ..:/workspaces/projet:cached
+    command: sleep infinity
+    depends_on:
+      - db
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: cours
+      POSTGRES_USER: dev
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
+```
+
+`.devcontainer/devcontainer.json` : le conteneur de développement, rattaché au service `app`.
+
+```json
+{
+  "name": "cours-postgres",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/projet",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": { "version": "21" }
+  },
+  "remoteUser": "vscode"
+}
+```
+
+Le mot de passe n'est jamais versionné. Crée un fichier `.devcontainer/.env`, ajouté à `.gitignore` :
+
+```bash
+DB_PASSWORD=change-moi-en-local
+```
+
+### 3. Lancer et utiliser
+
+1. Dans VS Code : **Dev Containers: Reopen in Container**.
+2. Le service `db` démarre ; la base est joignable sur `localhost:5432` depuis ta machine et depuis le conteneur `app` (nom d'hôte `db`).
+3. Pour un test rapide depuis le terminal du conteneur :
+
+```bash
+psql "postgresql://dev:${DB_PASSWORD}@db:5432/cours" -c "select 1;"
+```
+
+### 4. Brancher le projet
+
+Dans `src/main/resources/application.yml`, remplace l'URL H2 par PostgreSQL et lis le mot de passe dans une variable d'environnement :
+
+```yaml
+spring:
+  datasource:
+    url: jdbc:postgresql://db:5432/cours
+    username: dev
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+```
+
+Ajoute la dépendance du pilote PostgreSQL dans `build.gradle` :
+
+```gradle
+runtimeOnly 'org.postgresql:postgresql'
+```
+
+Avec `ddl-auto: validate`, Hibernate vérifie le schéma sans le modifier : c'est la règle en entreprise, où le schéma change par migrations. Pour créer les tables au premier lancement, utilise `create-drop` le temps du cours, puis passe à `validate`.
+
+### 5. Réinitialiser ou supprimer
+
+- Repartir de zéro : **Dev Containers: Rebuild Container**, puis supprime le volume `pgdata` (`docker volume rm <projet>_pgdata`).
+- Tout supprimer : **Dev Containers: Remove Container**, puis `docker volume rm <projet>_pgdata`.
+
+### Pièges fréquents
+
+- **`password authentication failed`** : `DB_PASSWORD` n'est pas défini dans `.devcontainer/.env`, ou le volume `pgdata` a été créé avec un autre mot de passe. Supprime le volume pour repartir de zéro.
+- **Port 5432 déjà utilisé** : un PostgreSQL local tourne déjà. Arrête-le, ou change le port publié (`"127.0.0.1:5433:5432"`) et l'URL.
+- **`Connection refused` depuis l'application** : depuis le conteneur `app`, utilise `db`, pas `localhost`.
+
 **Ordre conseillé** : `ntiers` → `tests` → `exceptions` → `clean` → `modular` → `hexagonal`.
 Commence par la référence, apprends à la tester, puis à gérer les erreurs, puis compare les architectures du plus simple au plus découplé.
 
